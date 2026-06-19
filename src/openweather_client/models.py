@@ -1,6 +1,9 @@
 from pydantic import BaseModel, Field
 from typing import List
 
+class CoordinateData(BaseModel):
+    lat: float
+    lon: float
 
 class PollutantComponents(BaseModel):
     co: float
@@ -21,6 +24,6 @@ class PollutionDataPoint(BaseModel):
     components: PollutantComponents
 
 class AirPollutionResponse(BaseModel):
-    coord: List[float]
+    coord: CoordinateData
     list: List[PollutionDataPoint]
 
